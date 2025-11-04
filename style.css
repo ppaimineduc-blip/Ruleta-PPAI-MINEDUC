@@ -1,0 +1,669 @@
+/* ESTILOS GENERALES - MANTENIENDO DISEÑO ORIGINAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1E88E5, #43A047);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #E0E0E0;
+}
+
+.header h1 {
+    color: #1E88E5;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* ESTABLECIMIENTO ACTUAL */
+.current-school {
+    background: #E3F2FD;
+    padding: 10px 15px;
+    border-radius: 10px;
+    margin-top: 10px;
+    text-align: center;
+    border: 2px solid #1E88E5;
+}
+
+.school-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-small {
+    background: #1E88E5;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* MENÚ PRINCIPAL */
+.procedures-menu h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.procedure-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* BOTONES DE PROCEDIMIENTOS */
+.procedure-btn {
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.procedure-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.procedure-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Colores específicos para procedimientos de emergencia */
+.earthquake { background: linear-gradient(135deg, #FF9800, #E53935); }
+.fire { background: linear-gradient(135deg, #E53935, #D81B60); }
+.flood { background: linear-gradient(135deg, #1E88E5, #1565C0); }
+.volcano { background: linear-gradient(135deg, #795548, #5D4037); }
+.evacuation { background: linear-gradient(135deg, #43A047, #2E7D32); }
+.shelter { background: linear-gradient(135deg, #8E24AA, #6A1B9A); }
+
+/* Colores para protocolos de salud */
+.health-btn.primeros-auxilios { background: linear-gradient(135deg, #E53935, #D81B60); }
+.health-btn.enfermedades { background: linear-gradient(135deg, #FF9800, #F57C00); }
+.health-btn.alergias { background: linear-gradient(135deg, #8E24AA, #6A1B9A); }
+.health-btn.asma { background: linear-gradient(135deg, #00ACC1, #00838F); }
+.health-btn.calor { background: linear-gradient(135deg, #FF5722, #D84315); }
+.health-btn.emocional { background: linear-gradient(135deg, #7B1FA2, #4A148C); }
+
+/* DETALLE DEL PROCEDIMIENTO */
+.procedure-detail {
+    text-align: center;
+}
+
+.procedure-header {
+    background: linear-gradient(135deg, #1E88E5, #43A047);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.procedure-header h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.procedure-time {
+    font-size: 16px;
+    background: rgba(255,255,255,0.2);
+    padding: 8px 15px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.steps-container {
+    margin-bottom: 25px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.step-card {
+    background: #F8F9FA;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    text-align: left;
+    border-left: 5px solid #43A047;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.step-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.step-number {
+    background: #1E88E5;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.step-text {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* BOTONES DE ACCIÓN */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.action-btn {
+    padding: 15px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.action-btn.primary {
+    background: linear-gradient(135deg, #1E88E5, #1565C0);
+    color: white;
+}
+
+.action-btn.secondary {
+    background: #E0E0E0;
+    color: #333;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* INTERFAZ DE SIMULACRO MEJORADA */
+.drill-screen {
+    text-align: center;
+}
+
+.drill-header {
+    background: linear-gradient(135deg, #1a237e, #283593);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.drill-header h2 {
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.timer-container {
+    text-align: center;
+}
+
+.timer-display {
+    font-size: 48px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 10px;
+    border: 3px solid #00e676;
+    color: #00e676;
+    text-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
+    margin-bottom: 5px;
+}
+
+.timer-label {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* PROGRESO */
+.progress-section {
+    background: #F8F9FA;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #666;
+}
+
+.progress-bar {
+    background: #E0E0E0;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #00e676, #00c853);
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    width: 0%;
+}
+
+/* PASO ACTUAL */
+.current-step {
+    background: white;
+    border: 2px solid #E0E0E0;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.step-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.step-badge {
+    background: #ff4081;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.step-indicator h3 {
+    color: #333;
+    font-size: 16px;
+}
+
+.step-content p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333;
+}
+
+/* INFORMACIÓN DEL SIMULACRO */
+.drill-info {
+    margin-bottom: 20px;
+}
+
+.info-card {
+    background: #E3F2FD;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #1E88E5;
+}
+
+.info-card h4 {
+    color: #1E88E5;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid #BBDEFB;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+/* CONTROLES DEL SIMULACRO */
+.drill-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.drill-controls .action-btn {
+    flex: 1;
+}
+
+/* NOTIFICACIONES */
+.step-notification {
+    background: linear-gradient(135deg, #ff4081, #e91e63);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    display: none;
+    animation: slideInUp 0.5s ease-out;
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification-icon {
+    font-size: 20px;
+}
+
+.notification-text {
+    flex: 1;
+    text-align: left;
+    font-size: 14px;
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* PANTALLAS SECUNDARIAS */
+.screen-header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #E0E0E0;
+}
+
+.screen-header h2 {
+    color: #333;
+    font-size: 22px;
+}
+
+/* GESTIÓN DE ESTABLECIMIENTOS */
+.schools-list {
+    margin-bottom: 25px;
+}
+
+.school-item {
+    background: #F8F9FA;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid #1E88E5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.school-info h3 {
+    color: #333;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.school-info p {
+    color: #666;
+    font-size: 12px;
+    margin: 2px 0;
+}
+
+.school-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* FORMULARIO */
+.form-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.form-container {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 400px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.form-container h3 {
+    text-align: center;
+    color: #1E88E5;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #E0E0E0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #1E88E5;
+    outline: none;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.form-actions button {
+    flex: 1;
+}
+
+/* CONTACTOS */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.contact-btn {
+    background: #43A047;
+    color: white;
+    border: none;
+    padding: 20px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-btn:hover {
+    background: #2E7D32;
+    transform: translateY(-3px);
+}
+
+.contact-icon {
+    font-size: 24px;
+}
+
+.contact-name {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.contact-number {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* HISTORIAL */
+.history-list {
+    margin-bottom: 25px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.history-item {
+    background: #F8F9FA;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid #1E88E5;
+}
+
+.history-item strong {
+    color: #333;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.history-item small {
+    color: #666;
+    display: block;
+    margin: 2px 0;
+}
+
+/* ESTADOS VACÍOS */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+}
+
+.empty-state p {
+    margin-bottom: 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .container {
+        margin: 10px;
+        padding: 15px;
+    }
+    
+    .procedure-btn {
+        font-size: 14px;
+        padding: 12px;
+    }
+    
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .timer-display {
+        font-size: 36px;
+    }
+    
+    .drill-controls {
+        flex-direction: column;
+    }
+}
+
+/* ANIMACIONES */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.procedure-detail, .drill-screen, .schools-screen, .contacts-screen, .history-screen {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* SCROLLBAR */
+.steps-container::-webkit-scrollbar,
+.history-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.steps-container::-webkit-scrollbar-track,
+.history-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.steps-container::-webkit-scrollbar-thumb,
+.history-list::-webkit-scrollbar-thumb {
+    background: #1E88E5;
+    border-radius: 3px;
+}
+
+.steps-container::-webkit-scrollbar-thumb:hover,
+.history-list::-webkit-scrollbar-thumb:hover {
+    background: #1565C0;
+}

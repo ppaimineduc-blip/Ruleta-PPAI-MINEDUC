@@ -1,0 +1,363 @@
+/* ESTILOS PARA GESTIÓN DE ESTABLECIMIENTOS Y CONFIGURACIÓN */
+
+/* Establecimiento actual */
+.current-school {
+    background: linear-gradient(135deg, #1E88E5, #1565C0);
+    color: white;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.school-badge {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.school-badge span {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Sección de establecimientos */
+.schools-section, .terms-section {
+    text-align: center;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #E0E0E0;
+}
+
+.section-header h2 {
+    color: #333;
+    margin: 0;
+}
+
+/* Lista de establecimientos */
+.schools-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.school-item {
+    background: #F8F9FA;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid #43A047;
+    transition: all 0.3s;
+}
+
+.school-item.active {
+    border-left-color: #1E88E5;
+    background: #E3F2FD;
+}
+
+.school-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.school-info h3 {
+    color: #333;
+    margin-bottom: 5px;
+    font-size: 16px;
+    text-align: left;
+}
+
+.school-info p {
+    color: #666;
+    font-size: 12px;
+    margin: 2px 0;
+    text-align: left;
+}
+
+.school-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Formularios */
+.school-form-section, .add-term-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.form-container {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #E0E0E0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+    font-family: inherit;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: #1E88E5;
+    outline: none;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* Bitácora del establecimiento */
+.school-history-section {
+    text-align: center;
+}
+
+.history-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    border: 2px solid #E0E0E0;
+}
+
+.stat-card h3 {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.stat-card span {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1E88E5;
+}
+
+/* Elementos de historial específicos */
+.school-history-list {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.school-history-item {
+    background: #F5F5F5;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border-left: 4px solid #1E88E5;
+    text-align: left;
+}
+
+.history-details {
+    display: flex;
+    gap: 15px;
+    margin: 8px 0;
+    flex-wrap: wrap;
+}
+
+.history-notes {
+    background: #FFF3E0;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 8px 0;
+    font-size: 13px;
+}
+
+.history-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+/* Búsqueda de términos */
+.search-box {
+    margin: 20px 0;
+}
+
+.search-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 20px;
+    border: 2px solid #E0E0E0;
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-input:focus {
+    border-color: #1E88E5;
+}
+
+.terms-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.terms-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.term-item {
+    background: #F8F9FA;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid #1E88E5;
+}
+
+.term-content {
+    flex: 1;
+    text-align: left;
+}
+
+.term-original {
+    font-weight: bold;
+    color: #333;
+    display: block;
+}
+
+.term-local {
+    color: #1E88E5;
+    display: block;
+    margin-top: 5px;
+}
+
+.term-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Estados vacíos */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+}
+
+.empty-state p {
+    margin-bottom: 15px;
+}
+
+/* Botones pequeños */
+.action-btn.small {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+/* Notificaciones */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: white;
+    z-index: 1001;
+    animation: slideIn 0.3s ease-out;
+}
+
+.notification.success {
+    background: #43A047;
+}
+
+.notification.error {
+    background: #E53935;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .section-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .school-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .school-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .history-stats, .terms-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .history-details {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+}

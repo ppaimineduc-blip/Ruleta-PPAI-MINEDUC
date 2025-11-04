@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procedimientos de Emergencia Escolar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏫PPAIN-MINEDUC🏫</h1>
+            <p>MINEDUC - Guía de Seguridad Escolar 2023</p>
+            
+            <div class="current-school" id="schoolHeader" style="display: none;">
+                <div class="school-badge">
+                    <span>Establecimiento: </span>
+                    <strong id="currentSchoolName"></strong>
+                    <button class="btn-small" onclick="showSchoolsManagement()">Cambiar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mainMenu">
+            <div class="procedures-menu">
+                <h2>📋 Selecciona un Procedimiento</h2>
+                
+                <div class="procedure-buttons">
+                    <button class="procedure-btn earthquake" onclick="selectProcedure('SISMO')">
+                        🌋 Sismo
+                    </button>
+                    <button class="procedure-btn fire" onclick="selectProcedure('INCENDIO')">
+                        🔥 Incendio
+                    </button>
+                    <button class="procedure-btn flood" onclick="selectProcedure('INUNDACIÓN')">
+                        💧 Inundación
+                    </button>
+                    <button class="procedure-btn volcano" onclick="selectProcedure('CENIZA_VOLCÁNICA')">
+                        🌫️ Ceniza Volcánica
+                    </button>
+                    <button class="procedure-btn evacuation" onclick="selectProcedure('EVACUACIÓN')">
+                        🚶 Evacuación General
+                    </button>
+                    <button class="procedure-btn shelter" onclick="selectProcedure('RESGUARDO')">
+                        🛡️ Resguardo en Aula
+                    </button>
+                </div>
+
+                <h3 style="margin-top: 25px; margin-bottom: 15px; color: #333; text-align: center;">🏥 Protocolos de Salud</h3>
+                <div class="procedure-buttons">
+                    <button class="procedure-btn health-btn primeros-auxilios" onclick="selectProcedure('PRIMEROS_AUXILIOS')">
+                        🩹 Primeros Auxilios
+                    </button>
+                    <button class="procedure-btn health-btn enfermedades" onclick="selectProcedure('ENFERMEDADES_RESPIRATORIAS')">
+                        🦠 Enfermedades Respiratorias
+                    </button>
+                    <button class="procedure-btn health-btn alergias" onclick="selectProcedure('REACCIONES_ALÉRGICAS')">
+                        ⚠️ Reacciones Alérgicas
+                    </button>
+                    <button class="procedure-btn health-btn asma" onclick="selectProcedure('CRISIS_ASMÁTICA')">
+                        🌬️ Crisis Asmática
+                    </button>
+                    <button class="procedure-btn health-btn calor" onclick="selectProcedure('GOLPE_CALOR')">
+                        🌡️ Golpe de Calor
+                    </button>
+                    <button class="procedure-btn health-btn emocional" onclick="selectProcedure('CRISIS_EMOCIONAL')">
+                        🧠 Crisis Emocional
+                    </button>
+                </div>
+
+                <div class="action-buttons" style="margin-top: 25px;">
+                    <button class="action-btn primary" onclick="showSchoolsManagement()">
+                        🏫 Gestionar Establecimientos
+                    </button>
+                    <button class="action-btn secondary" onclick="showContacts()">
+                        📞 Contactos de Emergencia
+                    </button>
+                    <button class="action-btn secondary" onclick="showHistory()">
+                        📊 Ver Historial
+                    </button>
+                </div>
+
+                <!-- Fuente de investigación agregada -->
+                <div class="research-source" style="margin-top: 30px; padding: 15px; background-color: #f8f9fa; border-radius: 8px; border-left: 4px solid #007bff; font-size: 12px; color: #666; text-align: center;">
+                    <strong></strong> Investigación de Campo realizada en Institutos Educativos de nivel medio del Municipio de Quetzaltenango, Tercera Práctica Área Integrada-PECED Carrera Administración de Empresas, CUNOC Año 2025.
+                </div>
+            </div>
+        </div>
+
+        <div class="procedure-detail" id="procedureDetail" style="display: none;">
+            <div class="procedure-header">
+                <h2 id="procedureTitle">PROCEDIMIENTO</h2>
+                <div class="procedure-time" id="procedureTime"></div>
+            </div>
+            
+            <div class="steps-container" id="stepsContainer">
+                </div>
+
+            <div class="action-buttons">
+                <button class="action-btn primary" onclick="startPractice()">
+                    🏁 Iniciar Práctica
+                </button>
+                <button class="action-btn secondary" onclick="showContacts()">
+                    📞 Contactos de Emergencia
+                </button>
+                <button class="action-btn secondary" onclick="showHistory()">
+                    📊 Ver Historial
+                </button>
+                <button class="action-btn secondary" onclick="backToMenu()">
+                    ⬅️ Volver al Menú
+                </button>
+            </div>
+        </div>
+
+        <div class="drill-screen" id="drillInterface" style="display: none;">
+            <div class="drill-header">
+                <h2>🎯 Simulacro en Progreso</h2>
+                <div class="timer-container">
+                    <div class="timer-display" id="currentTimer">00:00</div>
+                    <div class="timer-label">Tiempo Transcurrido</div>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span id="progressText">Paso 1/12</span>
+                    <span id="stepCounter">Paso Actual: <strong id="currentStepNumber">1</strong></span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="current-step">
+                <div class="step-indicator">
+                    <div class="step-badge" id="currentStepBadge">1</div>
+                    <h3>PASO ACTUAL</h3>
+                </div>
+                <div class="step-content">
+                    <p id="currentStepText">Preparando simulacro...</p>
+                </div>
+            </div>
+
+            <div class="drill-info">
+                <div class="info-card">
+                    <h4>📋 Información del Simulacro</h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span>Procedimiento:</span>
+                            <strong id="drillProcedureName">-</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>Establecimiento:</span>
+                            <strong id="drillSchoolName">-</strong>
+                        </div>
+                        <div class="info-item">
+                            <span>Duración estimada:</span>
+                            <strong id="drillEstimatedTime">-</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="drill-controls">
+                <button class="action-btn secondary" onclick="pauseResumeDrill()" id="pauseResumeBtn">
+                    ⏸️ Pausar
+                </button>
+                <button class="action-btn primary" onclick="stopDrill()">
+                    ⏹️ Finalizar
+                </button>
+            </div>
+
+            <div class="step-notification" id="stepNotification">
+                <div class="notification-content">
+                    <span class="notification-icon">🔔</span>
+                    <span class="notification-text" id="notificationText">Nuevo paso</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="schools-screen" id="schoolsSection" style="display: none;">
+            <div class="screen-header">
+                <h2>🏫 Gestión de Establecimientos</h2>
+                <button class="action-btn primary" onclick="showSchoolForm()">
+                    ➕ Nuevo Establecimiento
+                </button>
+            </div>
+
+            <div class="schools-list" id="schoolsList">
+                </div>
+
+            <div class="action-buttons">
+                <button class="action-btn secondary" onclick="backToMenu()">
+                    ⬅️ Volver al Menú Principal
+                </button>
+            </div>
+        </div>
+
+        <div class="form-overlay" id="schoolFormSection" style="display: none;">
+            <div class="form-container">
+                <h3>📝 Registrar Nuevo Establecimiento</h3>
+                <form id="schoolForm">
+                    <div class="form-group">
+                        <label for="schoolName">Nombre del Establecimiento *</label>
+                        <input type="text" id="schoolName" name="schoolName" required 
+                               placeholder="Ej: Escuela Oficial Rural Mixta...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="schoolAddress">Dirección</label>
+                        <input type="text" id="schoolAddress" name="schoolAddress" 
+                               placeholder="Dirección completa">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="schoolDirector">Director/a</label>
+                        <input type="text" id="schoolDirector" name="schoolDirector" 
+                               placeholder="Nombre del director">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="action-btn primary">
+                            💾 Guardar Establecimiento
+                        </button>
+                        <button type="button" class="action-btn secondary" onclick="hideSchoolForm()">
+                            ❌ Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="contacts-screen" id="contactsSection" style="display: none;">
+            <div class="screen-header">
+                <h2>📞 Contactos de Emergencia</h2>
+            </div>
+
+            <div class="contact-grid">
+                <button class="contact-btn emergency" onclick="callEmergency('122')">
+                    <span class="contact-icon">🚒</span>
+                    <span class="contact-name">Bomberos</span>
+                    <span class="contact-number">122</span>
+                </button>
+                
+                <button class="contact-btn emergency" onclick="callEmergency('110')">
+                    <span class="contact-icon">👮</span>
+                    <span class="contact-name">Policía</span>
+                    <span class="contact-number">110</span>
+                </button>
+                
+                <button class="contact-btn emergency" onclick="callEmergency('125')">
+                    <span class="contact-icon">🏥</span>
+                    <span class="contact-name">Cruz Roja</span>
+                    <span class="contact-number">125</span>
+                </button>
+                
+                <button class="contact-btn emergency" onclick="callEmergency('119')">
+                    <span class="contact-icon">🌋</span>
+                    <span class="contact-name">CONRED</span>
+                    <span class="contact-number">119</span>
+                </button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn secondary" onclick="backToProcedure()">
+                    ⬅️ Volver
+                </button>
+            </div>
+        </div>
+
+        <div class="history-screen" id="historySection" style="display: none;">
+            <div class="screen-header">
+                <h2>📊 Historial de Prácticas</h2>
+                <button class="action-btn danger" onclick="clearHistory()">
+                    🗑️ Borrar Historial
+                </button>
+            </div>
+
+            <div class="history-list" id="historyList">
+                </div>
+
+            <div class="action-buttons">
+                <button class="action-btn secondary" onclick="backToProcedure()">
+                    ⬅️ Volver
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
